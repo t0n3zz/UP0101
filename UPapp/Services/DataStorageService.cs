@@ -40,8 +40,8 @@ namespace UPapp.Services
         }
 
         // ── Маппинг ролей ────────────────────────────────────────────────────
-        private static readonly Dictionary<int, UserRole> _roleById  = new();
-        private static readonly Dictionary<UserRole, int> _idByRole  = new();
+        private static readonly Dictionary<int, UserRole> _roleById = new();
+        private static readonly Dictionary<UserRole, int> _idByRole = new();
 
         private static void LoadRoleMaps(SqlConnection conn)
         {
@@ -54,10 +54,10 @@ namespace UPapp.Services
                 UserRole role = r.GetString(1) switch
                 {
                     "Администратор" => UserRole.Admin,
-                    "Автор"         => UserRole.Author,
-                    _               => UserRole.User
+                    "Автор" => UserRole.Author,
+                    _ => UserRole.User
                 };
-                _roleById[id]   = role;
+                _roleById[id] = role;
                 _idByRole[role] = id;
             }
         }
@@ -139,13 +139,13 @@ namespace UPapp.Services
             {
                 list.Add(new User
                 {
-                    Id           = r.GetInt32(0),
-                    Login        = r.GetString(1),
-                    Password     = r.GetString(2),
-                    Email        = r.GetString(3),
-                    Name         = r.GetString(4),
-                    Role         = _roleById.TryGetValue(r.GetInt32(5), out var role) ? role : UserRole.User,
-                    IsFrozen     = r.GetBoolean(6),
+                    Id = r.GetInt32(0),
+                    Login = r.GetString(1),
+                    Password = r.GetString(2),
+                    Email = r.GetString(3),
+                    Name = r.GetString(4),
+                    Role = _roleById.TryGetValue(r.GetInt32(5), out var role) ? role : UserRole.User,
+                    IsFrozen = r.GetBoolean(6),
                     FrozenReason = r.IsDBNull(7) ? null : r.GetString(7)
                 });
             }
@@ -180,17 +180,17 @@ namespace UPapp.Services
                 int bid = r.GetInt32(0);
                 list.Add(new Book
                 {
-                    Id           = bid,
-                    Title        = r.GetString(1),
-                    Description  = r.IsDBNull(2) ? "" : r.GetString(2),
-                    CoverPath    = r.IsDBNull(3) ? "" : r.GetString(3),
-                    Text         = r.IsDBNull(4) ? "" : r.GetString(4),
-                    AuthorId     = r.GetInt32(5),
-                    AuthorName   = r.GetString(6),
-                    Genres       = genres.TryGetValue(bid, out var g) ? g : new List<string>(),
-                    IsFrozen     = r.GetBoolean(7),
+                    Id = bid,
+                    Title = r.GetString(1),
+                    Description = r.IsDBNull(2) ? "" : r.GetString(2),
+                    CoverPath = r.IsDBNull(3) ? "" : r.GetString(3),
+                    Text = r.IsDBNull(4) ? "" : r.GetString(4),
+                    AuthorId = r.GetInt32(5),
+                    AuthorName = r.GetString(6),
+                    Genres = genres.TryGetValue(bid, out var g) ? g : new List<string>(),
+                    IsFrozen = r.GetBoolean(7),
                     FrozenReason = r.IsDBNull(8) ? null : r.GetString(8),
-                    Rating       = 0
+                    Rating = 0
                 });
             }
             TestData.Books = list;
@@ -208,12 +208,12 @@ namespace UPapp.Services
             {
                 list.Add(new Review
                 {
-                    Id       = r.GetInt32(0),
-                    BookId   = r.GetInt32(1),
-                    UserId   = r.GetInt32(2),
+                    Id = r.GetInt32(0),
+                    BookId = r.GetInt32(1),
+                    UserId = r.GetInt32(2),
                     UserName = r.GetString(3),
-                    Text     = r.IsDBNull(4) ? "" : r.GetString(4),
-                    Rating   = r.GetInt32(5)
+                    Text = r.IsDBNull(4) ? "" : r.GetString(4),
+                    Rating = r.GetInt32(5)
                 });
             }
             TestData.Reviews = list;
@@ -238,9 +238,9 @@ namespace UPapp.Services
             {
                 list.Add(new BookListItem
                 {
-                    Id       = r.GetInt32(0),
-                    UserId   = r.GetInt32(1),
-                    BookId   = r.GetInt32(2),
+                    Id = r.GetInt32(0),
+                    UserId = r.GetInt32(1),
+                    BookId = r.GetInt32(2),
                     ListType = SectionToType(r.GetString(3))
                 });
             }
@@ -255,15 +255,15 @@ namespace UPapp.Services
             using var r = cmd.ExecuteReader();
             while (r.Read())
             {
-                bool hasBook   = !r.IsDBNull(1);
+                bool hasBook = !r.IsDBNull(1);
                 bool hasReview = !r.IsDBNull(2);
                 list.Add(new Complaint
                 {
-                    Id         = r.GetInt32(0),
+                    Id = r.GetInt32(0),
                     TargetType = hasBook ? "Книга" : "Отзыв",
-                    TargetId   = hasBook ? r.GetInt32(1) : (hasReview ? r.GetInt32(2) : 0),
-                    Reason     = r.IsDBNull(3) ? "" : r.GetString(3),
-                    Status     = r.IsDBNull(4) ? "Ожидает рассмотрения" : r.GetString(4)
+                    TargetId = hasBook ? r.GetInt32(1) : (hasReview ? r.GetInt32(2) : 0),
+                    Reason = r.IsDBNull(3) ? "" : r.GetString(3),
+                    Status = r.IsDBNull(4) ? "Ожидает рассмотрения" : r.GetString(4)
                 });
             }
             TestData.Complaints = list;
@@ -283,12 +283,12 @@ namespace UPapp.Services
                 {
                     list.Add(new UserRequest
                     {
-                        Id       = r.GetInt32(0),
-                        UserId   = r.GetInt32(1),
+                        Id = r.GetInt32(0),
+                        UserId = r.GetInt32(1),
                         UserName = r.GetString(2),
-                        Type     = "Получение роли автора",
-                        Text     = "Пользователь хочет получить роль автора.",
-                        Status   = DbToAppStatus(r.GetString(3))
+                        Type = "Получение роли автора",
+                        Text = "Пользователь хочет получить роль автора.",
+                        Status = DbToAppStatus(r.GetString(3))
                     });
                 }
             }
@@ -308,14 +308,14 @@ namespace UPapp.Services
 
                     list.Add(new UserRequest
                     {
-                        Id       = 10000 + r.GetInt32(0),
-                        UserId   = r.GetInt32(1),
+                        Id = 10000 + r.GetInt32(0),
+                        UserId = r.GetInt32(1),
                         UserName = r.GetString(2),
-                        Type     = isBook ? "Снятие заморозки книги" : "Снятие заморозки аккаунта",
-                        Text     = isBook
+                        Type = isBook ? "Снятие заморозки книги" : "Снятие заморозки аккаунта",
+                        Text = isBook
                                      ? $"Автор просит снять заморозку с книги: {bookTitle}"
                                      : (r.IsDBNull(4) ? "" : r.GetString(4)),
-                        Status   = DbToAppStatus(r.GetString(5))
+                        Status = DbToAppStatus(r.GetString(5))
                     });
                 }
             }
@@ -358,7 +358,7 @@ namespace UPapp.Services
             };
             SaveBooks(conn);
 
-            int userId  = TestData.Users.FirstOrDefault(u => u.Login == "user")?.Id ?? 1;
+            int userId = TestData.Users.FirstOrDefault(u => u.Login == "user")?.Id ?? 1;
             int book1Id = TestData.Books.FirstOrDefault(b => b.Title.StartsWith("Маленькая"))?.Id ?? 1;
             int book2Id = TestData.Books.FirstOrDefault(b => b.Title.StartsWith("Кролик"))?.Id ?? 2;
 
@@ -370,9 +370,9 @@ namespace UPapp.Services
             SaveReviews(conn);
             RecalcRatings();
 
-            TestData.Complaints  = new List<Complaint>();
+            TestData.Complaints = new List<Complaint>();
             TestData.BookListItems = new List<BookListItem>();
-            TestData.UserRequests  = new List<UserRequest>();
+            TestData.UserRequests = new List<UserRequest>();
         }
 
         // ── SAVE ─────────────────────────────────────────────────────────────
@@ -408,12 +408,12 @@ namespace UPapp.Services
                             RoleId=@r,IsFrozen=@f,FrozenReason=@fr
                         WHERE UserId=@id", conn);
                     upd.Parameters.AddWithValue("@id", u.Id);
-                    upd.Parameters.AddWithValue("@l",  u.Login);
-                    upd.Parameters.AddWithValue("@p",  u.Password);
-                    upd.Parameters.AddWithValue("@e",  u.Email);
-                    upd.Parameters.AddWithValue("@n",  u.Name);
-                    upd.Parameters.AddWithValue("@r",  roleId);
-                    upd.Parameters.AddWithValue("@f",  u.IsFrozen);
+                    upd.Parameters.AddWithValue("@l", u.Login);
+                    upd.Parameters.AddWithValue("@p", u.Password);
+                    upd.Parameters.AddWithValue("@e", u.Email);
+                    upd.Parameters.AddWithValue("@n", u.Name);
+                    upd.Parameters.AddWithValue("@r", roleId);
+                    upd.Parameters.AddWithValue("@f", u.IsFrozen);
                     upd.Parameters.AddWithValue("@fr", (object?)u.FrozenReason ?? DBNull.Value);
                     if (upd.ExecuteNonQuery() > 0) continue;
                 }
@@ -422,12 +422,12 @@ namespace UPapp.Services
                     INSERT INTO Users(Login,PasswordHash,Email,DisplayName,RoleId,IsFrozen,FrozenReason)
                     VALUES(@l,@p,@e,@n,@r,@f,@fr);
                     SELECT SCOPE_IDENTITY();", conn);
-                ins.Parameters.AddWithValue("@l",  u.Login);
-                ins.Parameters.AddWithValue("@p",  u.Password);
-                ins.Parameters.AddWithValue("@e",  u.Email);
-                ins.Parameters.AddWithValue("@n",  u.Name);
-                ins.Parameters.AddWithValue("@r",  roleId);
-                ins.Parameters.AddWithValue("@f",  u.IsFrozen);
+                ins.Parameters.AddWithValue("@l", u.Login);
+                ins.Parameters.AddWithValue("@p", u.Password);
+                ins.Parameters.AddWithValue("@e", u.Email);
+                ins.Parameters.AddWithValue("@n", u.Name);
+                ins.Parameters.AddWithValue("@r", roleId);
+                ins.Parameters.AddWithValue("@f", u.IsFrozen);
                 ins.Parameters.AddWithValue("@fr", (object?)u.FrozenReason ?? DBNull.Value);
                 u.Id = Convert.ToInt32(ins.ExecuteScalar());
             }
@@ -447,12 +447,12 @@ namespace UPapp.Services
                             AuthorId=@a,IsFrozen=@f,FrozenReason=@fr
                         WHERE BookId=@id", conn);
                     upd.Parameters.AddWithValue("@id", b.Id);
-                    upd.Parameters.AddWithValue("@t",  b.Title);
-                    upd.Parameters.AddWithValue("@d",  (object?)b.Description ?? DBNull.Value);
-                    upd.Parameters.AddWithValue("@tx", (object?)b.Text        ?? DBNull.Value);
-                    upd.Parameters.AddWithValue("@c",  (object?)b.CoverPath   ?? DBNull.Value);
-                    upd.Parameters.AddWithValue("@a",  b.AuthorId);
-                    upd.Parameters.AddWithValue("@f",  b.IsFrozen);
+                    upd.Parameters.AddWithValue("@t", b.Title);
+                    upd.Parameters.AddWithValue("@d", (object?)b.Description ?? DBNull.Value);
+                    upd.Parameters.AddWithValue("@tx", (object?)b.Text ?? DBNull.Value);
+                    upd.Parameters.AddWithValue("@c", (object?)b.CoverPath ?? DBNull.Value);
+                    upd.Parameters.AddWithValue("@a", b.AuthorId);
+                    upd.Parameters.AddWithValue("@f", b.IsFrozen);
                     upd.Parameters.AddWithValue("@fr", (object?)b.FrozenReason ?? DBNull.Value);
                     updated = upd.ExecuteNonQuery() > 0;
                 }
@@ -463,12 +463,12 @@ namespace UPapp.Services
                         INSERT INTO Books(Title,Description,ContentText,CoverPath,AuthorId,IsFrozen,FrozenReason)
                         VALUES(@t,@d,@tx,@c,@a,@f,@fr);
                         SELECT SCOPE_IDENTITY();", conn);
-                    ins.Parameters.AddWithValue("@t",  b.Title);
-                    ins.Parameters.AddWithValue("@d",  (object?)b.Description ?? DBNull.Value);
-                    ins.Parameters.AddWithValue("@tx", (object?)b.Text        ?? DBNull.Value);
-                    ins.Parameters.AddWithValue("@c",  (object?)b.CoverPath   ?? DBNull.Value);
-                    ins.Parameters.AddWithValue("@a",  b.AuthorId);
-                    ins.Parameters.AddWithValue("@f",  b.IsFrozen);
+                    ins.Parameters.AddWithValue("@t", b.Title);
+                    ins.Parameters.AddWithValue("@d", (object?)b.Description ?? DBNull.Value);
+                    ins.Parameters.AddWithValue("@tx", (object?)b.Text ?? DBNull.Value);
+                    ins.Parameters.AddWithValue("@c", (object?)b.CoverPath ?? DBNull.Value);
+                    ins.Parameters.AddWithValue("@a", b.AuthorId);
+                    ins.Parameters.AddWithValue("@f", b.IsFrozen);
                     ins.Parameters.AddWithValue("@fr", (object?)b.FrozenReason ?? DBNull.Value);
                     b.Id = Convert.ToInt32(ins.ExecuteScalar());
                 }
@@ -508,8 +508,8 @@ namespace UPapp.Services
                     using var upd = new SqlCommand(
                         "UPDATE Reviews SET ReviewText=@t,Rating=@r WHERE ReviewId=@id", conn);
                     upd.Parameters.AddWithValue("@id", rv.Id);
-                    upd.Parameters.AddWithValue("@t",  (object?)rv.Text ?? DBNull.Value);
-                    upd.Parameters.AddWithValue("@r",  rv.Rating);
+                    upd.Parameters.AddWithValue("@t", (object?)rv.Text ?? DBNull.Value);
+                    upd.Parameters.AddWithValue("@r", rv.Rating);
                     if (upd.ExecuteNonQuery() > 0) continue;
                 }
 
@@ -562,7 +562,7 @@ namespace UPapp.Services
             {
                 if (c.TargetType == "Автор") continue;
 
-                object bookId   = c.TargetType == "Книга" ? c.TargetId : DBNull.Value;
+                object bookId = c.TargetType == "Книга" ? c.TargetId : DBNull.Value;
                 object reviewId = c.TargetType == "Отзыв" ? c.TargetId : DBNull.Value;
                 int userId = AppState.CurrentUser?.Id ?? 1;
 
@@ -571,7 +571,7 @@ namespace UPapp.Services
                     using var upd = new SqlCommand(
                         "UPDATE Complaints SET Status=@s WHERE ComplaintId=@id", conn);
                     upd.Parameters.AddWithValue("@id", c.Id);
-                    upd.Parameters.AddWithValue("@s",  c.Status);
+                    upd.Parameters.AddWithValue("@s", c.Status);
                     if (upd.ExecuteNonQuery() > 0) continue;
                 }
 
@@ -579,11 +579,11 @@ namespace UPapp.Services
                     INSERT INTO Complaints(UserId,BookId,ReviewId,Reason,Status)
                     VALUES(@u,@b,@rv,@r,@s);
                     SELECT SCOPE_IDENTITY();", conn);
-                ins.Parameters.AddWithValue("@u",  userId);
-                ins.Parameters.AddWithValue("@b",  bookId);
+                ins.Parameters.AddWithValue("@u", userId);
+                ins.Parameters.AddWithValue("@b", bookId);
                 ins.Parameters.AddWithValue("@rv", reviewId);
-                ins.Parameters.AddWithValue("@r",  c.Reason);
-                ins.Parameters.AddWithValue("@s",  c.Status);
+                ins.Parameters.AddWithValue("@r", c.Reason);
+                ins.Parameters.AddWithValue("@s", c.Status);
                 c.Id = Convert.ToInt32(ins.ExecuteScalar());
             }
         }
@@ -602,7 +602,7 @@ namespace UPapp.Services
                         using var upd = new SqlCommand(
                             "UPDATE RoleRequests SET RequestStatus=@s WHERE RequestId=@id", conn);
                         upd.Parameters.AddWithValue("@id", realId);
-                        upd.Parameters.AddWithValue("@s",  dbStatus);
+                        upd.Parameters.AddWithValue("@s", dbStatus);
                         if (upd.ExecuteNonQuery() > 0) continue;
                     }
                     using var ins = new SqlCommand(@"
@@ -620,7 +620,7 @@ namespace UPapp.Services
                         using var upd = new SqlCommand(
                             "UPDATE UnfreezeRequests SET RequestStatus=@s WHERE UnfreezeId=@id", conn);
                         upd.Parameters.AddWithValue("@id", realId);
-                        upd.Parameters.AddWithValue("@s",  dbStatus);
+                        upd.Parameters.AddWithValue("@s", dbStatus);
                         if (upd.ExecuteNonQuery() > 0) continue;
                     }
                     object bookId = DBNull.Value;
@@ -647,31 +647,146 @@ namespace UPapp.Services
         private static BookListType SectionToType(string s) => s switch
         {
             "Прочитано" => BookListType.Completed,
-            "Читаю"     => BookListType.Reading,
+            "Читаю" => BookListType.Reading,
             "Заброшено" => BookListType.Abandoned,
-            _           => BookListType.Planned
+            _ => BookListType.Planned
         };
 
         private static string TypeToSection(BookListType t) => t switch
         {
             BookListType.Completed => "Прочитано",
-            BookListType.Reading   => "Читаю",
+            BookListType.Reading => "Читаю",
             BookListType.Abandoned => "Заброшено",
-            _                      => "В планах"
+            _ => "В планах"
         };
 
         private static string DbToAppStatus(string s) => s switch
         {
-            "Одобрено"  => "Принята",
+            "Одобрено" => "Принята",
             "Отклонено" => "Отклонена",
-            _           => "Ожидает рассмотрения"
+            _ => "Ожидает рассмотрения"
         };
 
         private static string AppToDbStatus(string s) => s switch
         {
-            "Принята"   => "Одобрено",
+            "Принята" => "Одобрено",
             "Отклонена" => "Отклонено",
-            _           => "На рассмотрении"
+            _ => "На рассмотрении"
         };
+
+        public static User? Login(string login, string password)
+        {
+            try
+            {
+                using var conn = Open();
+
+                // Убеждаемся, что маппинг ролей загружен
+                LoadRoleMaps(conn);
+
+                using var cmd = new SqlCommand(@"
+            SELECT UserId, Login, PasswordHash, Email, DisplayName, RoleId, IsFrozen, FrozenReason
+            FROM Users 
+            WHERE Login = @login AND PasswordHash = @password", conn);
+                cmd.Parameters.AddWithValue("@login", login);
+                cmd.Parameters.AddWithValue("@password", password);
+
+                using var r = cmd.ExecuteReader();
+                if (r.Read())
+                {
+                    int roleId = r.GetInt32(5);
+
+                    // Маппинг ролей по ID
+                    UserRole role;
+                    if (roleId == 3)
+                        role = UserRole.Admin;
+                    else if (roleId == 2)
+                        role = UserRole.Author;
+                    else
+                        role = UserRole.User;
+
+                    return new User
+                    {
+                        Id = r.GetInt32(0),
+                        Login = r.GetString(1),
+                        Password = r.GetString(2),
+                        Email = r.GetString(3),
+                        Name = r.GetString(4),
+                        Role = role,
+                        IsFrozen = r.GetBoolean(6),
+                        FrozenReason = r.IsDBNull(7) ? null : r.GetString(7)
+                    };
+                }
+                return null;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Login error: {ex.Message}");
+                return null;
+            }
+        }
+
+        public static bool LoginExists(string login)
+        {
+            try
+            {
+                using var conn = Open();
+                using var cmd = new SqlCommand("SELECT COUNT(1) FROM Users WHERE Login = @login", conn);
+                cmd.Parameters.AddWithValue("@login", login);
+                return (int)cmd.ExecuteScalar() > 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static bool EmailExists(string email)
+        {
+            try
+            {
+                using var conn = Open();
+                using var cmd = new SqlCommand("SELECT COUNT(1) FROM Users WHERE Email = @email", conn);
+                cmd.Parameters.AddWithValue("@email", email);
+                return (int)cmd.ExecuteScalar() > 0;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        public static void RegisterUser(User user)
+        {
+            try
+            {
+                using var conn = Open();
+
+                // Получаем RoleId для обычного пользователя
+                int roleId = 1;
+                using var roleCmd = new SqlCommand("SELECT RoleId FROM Roles WHERE RoleName = 'Пользователь'", conn);
+                var result = roleCmd.ExecuteScalar();
+                if (result != null)
+                    roleId = Convert.ToInt32(result);
+
+                using var cmd = new SqlCommand(@"
+            INSERT INTO Users (Login, PasswordHash, Email, DisplayName, RoleId, IsFrozen, FrozenReason)
+            VALUES (@login, @password, @email, @name, @roleId, 0, NULL);
+            SELECT SCOPE_IDENTITY();", conn);
+                cmd.Parameters.AddWithValue("@login", user.Login);
+                cmd.Parameters.AddWithValue("@password", user.Password);
+                cmd.Parameters.AddWithValue("@email", user.Email);
+                cmd.Parameters.AddWithValue("@name", user.Name);
+                cmd.Parameters.AddWithValue("@roleId", roleId);
+
+                user.Id = Convert.ToInt32(cmd.ExecuteScalar());
+
+                // Обновляем TestData
+                TestData.Users.Add(user);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Ошибка регистрации: {ex.Message}");
+            }
+        }
     }
 }
