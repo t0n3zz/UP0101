@@ -1,0 +1,139 @@
+﻿<Page x:Class="UPapp.Pages.ProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="ProfilePage"
+      Background="{StaticResource PageBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Text="Профиль пользователя"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Margin="0 0 0 20"/>
+
+            <!-- Информация о пользователе -->
+            <Border Grid.Row="1"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    CornerRadius="22"
+                    Padding="20"
+                    Margin="0 0 0 20">
+
+                <StackPanel>
+                    <TextBlock Text="Информация"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0 0 0 15"/>
+
+                    <TextBlock x:Name="NameTextBlock"
+                               FontSize="16"
+                               Margin="0 0 0 6"/>
+
+                    <TextBlock x:Name="LoginTextBlock"
+                               FontSize="16"
+                               Margin="0 0 0 6"/>
+
+                    <TextBlock x:Name="EmailTextBlock"
+                               FontSize="16"
+                               Margin="0 0 0 6"/>
+
+                    <TextBlock x:Name="RoleTextBlock"
+                               FontSize="16"
+                               Margin="0 0 0 15"/>
+
+                    <Border x:Name="FrozenWarningBorder"
+                            Background="#FFE4E4"
+                            CornerRadius="12"
+                            Padding="15"
+                            Margin="0 0 0 15">
+
+                        <StackPanel>
+                            <TextBlock Text="Аккаунт заморожен"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Foreground="#9B1C1C"
+                                       Margin="0 0 0 8"/>
+
+                            <TextBlock x:Name="FrozenReasonTextBlock"
+                                       TextWrapping="Wrap"
+                                       Margin="0 0 0 10"/>
+
+                            <TextBox x:Name="UnfreezeTextBox"
+                                     Height="80"
+                                     TextWrapping="Wrap"
+                                     AcceptsReturn="True"
+                                     Margin="0 0 0 10"
+                                     Text="Прошу рассмотреть возможность снятия заморозки аккаунта."/>
+
+                            <Button Content="Оспорить заморозку"
+                                    Width="180"
+                                    Height="35"
+                                    HorizontalAlignment="Left"
+                                    Click="SendUnfreezeRequestButton_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Button x:Name="AuthorRequestButton"
+                            Content="Подать заявку на роль Автора"
+                            Width="230"
+                            Height="38"
+                            HorizontalAlignment="Left"
+                            Click="AuthorRequestButton_Click"/>
+
+                    <Button Content="Выйти из аккаунта"
+                            Width="180"
+                            Height="35"
+                            Margin="0 15 0 0"
+                            HorizontalAlignment="Left"
+                            Click="LogoutButton_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Отзывы пользователя -->
+            <Border Grid.Row="2"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    CornerRadius="22"
+                    Padding="20">
+
+                <StackPanel>
+                    <TextBlock Text="Мои отзывы"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0 0 0 15"/>
+
+                    <ItemsControl x:Name="ReviewsItemsControl">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource SoftLilacBrush}"
+                                        CornerRadius="18"
+                                        Padding="15"
+                                        Margin="0 0 0 12">
+
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding BookTitle}"
+                                                   FontWeight="Bold"
+                                                   FontSize="16"/>
+
+                                        <TextBlock Text="{Binding RatingText}"
+                                                   Foreground="#6B4C8C"
+                                                   Margin="0 4 0 0"/>
+
+                                        <TextBlock Text="{Binding Text}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0 8 0 0"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

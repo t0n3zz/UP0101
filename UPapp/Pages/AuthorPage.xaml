@@ -1,0 +1,115 @@
+﻿<Page x:Class="UPapp.Pages.AuthorPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="AuthorPage"
+      Background="{StaticResource PageBackgroundBrush}">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Text="Страница автора"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       Margin="0 0 0 20"/>
+
+            <Border Grid.Row="1"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    CornerRadius="22"
+                    Padding="20"
+                    Margin="0 0 0 20">
+
+                <StackPanel>
+                    <TextBlock Text="Управление книгами"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0 0 0 15"/>
+
+                    <Button Content="Добавить новую книгу"
+                            Width="200"
+                            Height="38"
+                            HorizontalAlignment="Left"
+                            Click="AddBookButton_Click"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2"
+                    Background="{StaticResource CardBackgroundBrush}"
+                    CornerRadius="22"
+                    Padding="20">
+
+                <StackPanel>
+                    <TextBlock Text="Мои опубликованные книги"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Margin="0 0 0 15"/>
+
+                    <ItemsControl x:Name="BooksItemsControl">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource SoftLilacBrush}"
+                                        CornerRadius="18"
+                                        Padding="15"
+                                        Margin="0 0 0 12">
+
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"
+                                                   TextWrapping="Wrap"/>
+
+                                        <TextBlock Text="{Binding RatingText}"
+                                                   Foreground="#6B4C8C"
+                                                   Margin="0 4 0 0"/>
+
+                                        <TextBlock Text="{Binding GenresText}"
+                                                   Foreground="Gray"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0 4 0 0"/>
+
+                                        <TextBlock Text="{Binding FrozenText}"
+                                                   Foreground="#9B1C1C"
+                                                   FontWeight="Bold"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0 8 0 0"/>
+
+                                        <TextBlock Text="{Binding Description}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0 8 0 10"/>
+
+                                        <WrapPanel>
+                                            <Button Content="Открыть"
+                                                    Width="100"
+                                                    Height="32"
+                                                    Margin="0 0 10 0"
+                                                    Tag="{Binding Id}"
+                                                    Click="OpenBookButton_Click"/>
+
+                                            <Button Content="Редактировать"
+                                                    Width="130"
+                                                    Height="32"
+                                                    Margin="0 0 10 0"
+                                                    Tag="{Binding Id}"
+                                                    Click="EditBookButton_Click"/>
+
+                                            <Button Content="Оспорить заморозку"
+                                                    Width="170"
+                                                    Height="32"
+                                                    Tag="{Binding Id}"
+                                                    Click="AppealFreezeButton_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

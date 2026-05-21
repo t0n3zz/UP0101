@@ -1,0 +1,190 @@
+﻿<Page x:Class="UPapp.Pages.ListsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="ListsPage"
+      Background="{StaticResource PageBackgroundBrush}">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Списки книг"
+                   FontSize="32"
+                   FontWeight="SemiBold"
+                   Foreground="{StaticResource InkBlackBrush}"
+                   Margin="0 0 0 20"/>
+
+        <!-- Панель поиска / сортировки / фильтров -->
+        <Border Grid.Row="1"
+                Background="{StaticResource CardBackgroundBrush}"
+                CornerRadius="24"
+                Padding="18"
+                Margin="0 0 0 20">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="190"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="190"/>
+                    <ColumnDefinition Width="190"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0"
+                            Margin="0 0 16 0">
+                    <TextBlock Text="Список"
+                               FontWeight="SemiBold"
+                               Margin="0 0 0 6"/>
+
+                    <ComboBox x:Name="ListTypeComboBox"
+                              Height="42"
+                              SelectionChanged="ListTypeComboBox_SelectionChanged">
+                        <ComboBoxItem Content="Заброшено"/>
+                        <ComboBoxItem Content="В планах"/>
+                        <ComboBoxItem Content="Читаю"/>
+                        <ComboBoxItem Content="Прочитано"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1"
+                            Margin="0 0 16 0">
+                    <TextBlock Text="Поиск"
+                               FontWeight="SemiBold"
+                               Margin="0 0 0 6"/>
+
+                    <TextBox x:Name="SearchTextBox"
+                             Height="42"
+                             TextChanged="SearchTextBox_TextChanged"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Margin="0 0 16 0">
+                    <TextBlock Text="Сортировка"
+                               FontWeight="SemiBold"
+                               Margin="0 0 0 6"/>
+
+                    <ComboBox x:Name="SortComboBox"
+                              Height="42"
+                              SelectionChanged="SortComboBox_SelectionChanged">
+                        <ComboBoxItem Content="По названию"/>
+                        <ComboBoxItem Content="По оценке"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Grid.Column="3">
+                    <TextBlock Text="Жанр"
+                               FontWeight="SemiBold"
+                               Margin="0 0 0 6"/>
+
+                    <ComboBox x:Name="GenreComboBox"
+                              Height="42"
+                              SelectionChanged="GenreComboBox_SelectionChanged"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Сетка книг -->
+        <ScrollViewer Grid.Row="2"
+                      VerticalScrollBarVisibility="Auto">
+
+            <ItemsControl x:Name="BooksItemsControl">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="300"
+                                MinHeight="390"
+                                Background="{StaticResource CardBackgroundBrush}"
+                                CornerRadius="24"
+                                Padding="18"
+                                Margin="0 0 20 20">
+
+                            <StackPanel>
+
+                                <Border Height="105"
+                                        Background="{StaticResource AzureMistBrush}"
+                                        CornerRadius="18"
+                                        Margin="0 0 0 14">
+
+                                    <TextBlock Text="📖"
+                                               FontSize="42"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"/>
+                                </Border>
+
+                                <TextBlock Text="{Binding Title}"
+                                           FontSize="18"
+                                           FontWeight="Bold"
+                                           TextWrapping="Wrap"
+                                           Margin="0 0 0 6"/>
+
+                                <TextBlock Text="{Binding AuthorName}"
+                                           Foreground="{StaticResource MutedTextBrush}"
+                                           Margin="0 0 0 6"/>
+
+                                <TextBlock Text="{Binding Rating, StringFormat=Оценка: {0}}"
+                                           Margin="0 0 0 6"/>
+
+                                <TextBlock Text="{Binding GenresText}"
+                                           Foreground="{StaticResource LilacAshBrush}"
+                                           TextWrapping="Wrap"
+                                           Margin="0 0 0 14"/>
+
+                                <Button Content="Открыть"
+                                        Height="40"
+                                        Tag="{Binding Id}"
+                                        Click="OpenBookButton_Click"/>
+
+                                <TextBlock Text="Переместить:"
+                                           FontWeight="SemiBold"
+                                           Margin="0 16 0 8"/>
+
+                                <WrapPanel>
+                                    <Button Content="План"
+                                            Width="76"
+                                            Height="38"
+                                            FontSize="13"
+                                            Margin="0 0 8 8"
+                                            Tag="{Binding Id}"
+                                            Click="MoveToPlannedButton_Click"/>
+
+                                    <Button Content="Читаю"
+                                            Width="88"
+                                            Height="38"
+                                            FontSize="13"
+                                            Margin="0 0 8 8"
+                                            Tag="{Binding Id}"
+                                            Click="MoveToReadingButton_Click"/>
+
+                                    <Button Content="Готово"
+                                            Width="88"
+                                            Height="38"
+                                            FontSize="13"
+                                            Margin="0 0 8 8"
+                                            Tag="{Binding Id}"
+                                            Click="MoveToCompletedButton_Click"/>
+
+                                    <Button Content="Бросить"
+                                            Width="92"
+                                            Height="38"
+                                            FontSize="13"
+                                            Margin="0 0 8 8"
+                                            Tag="{Binding Id}"
+                                            Click="MoveToAbandonedButton_Click"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </ScrollViewer>
+    </Grid>
+</Page>

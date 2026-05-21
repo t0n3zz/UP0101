@@ -1,0 +1,377 @@
+﻿<Page x:Class="UPapp.Pages.AdminPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="AdminPage"
+      Background="{StaticResource PageBackgroundBrush}">
+
+    <Grid Margin="25">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Администрирование"
+                   FontSize="32"
+                   FontWeight="SemiBold"
+                   Foreground="{StaticResource InkBlackBrush}"
+                   Margin="0 0 0 20"/>
+
+        <TabControl Grid.Row="1"
+                    BorderThickness="0"
+                    Background="Transparent">
+
+            <!-- Жалобы -->
+            <TabItem MinWidth="96">
+                <TabItem.Header>
+                    <TextBlock Text="Жалобы"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               LineHeight="22"
+                               TextAlignment="Center"/>
+                </TabItem.Header>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="ComplaintsItemsControl"
+                                  Margin="15">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource CardBackgroundBrush}"
+                                        CornerRadius="22"
+                                        Padding="18"
+                                        Margin="0 0 0 12">
+
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding Reason}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0 6 0 0"/>
+
+                                        <TextBlock Text="{Binding Status}"
+                                                   Foreground="{StaticResource LilacAshBrush}"
+                                                   Margin="0 6 0 10"/>
+
+                                        <WrapPanel>
+                                            <Button Content="Принять"
+                                                    Width="110"
+                                                    Height="38"
+                                                    Margin="0 0 10 0"
+                                                    Tag="{Binding Id}"
+                                                    Click="AcceptComplaintButton_Click"/>
+
+                                            <Button Content="Отклонить"
+                                                    Width="115"
+                                                    Height="38"
+                                                    Tag="{Binding Id}"
+                                                    Click="RejectComplaintButton_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Заявки -->
+            <TabItem MinWidth="96">
+                <TabItem.Header>
+                    <TextBlock Text="Заявки"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               LineHeight="22"
+                               TextAlignment="Center"/>
+                </TabItem.Header>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="RequestsItemsControl"
+                                  Margin="15">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource CardBackgroundBrush}"
+                                        CornerRadius="22"
+                                        Padding="18"
+                                        Margin="0 0 0 12">
+
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding Text}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0 6 0 0"/>
+
+                                        <TextBlock Text="{Binding Status}"
+                                                   Foreground="{StaticResource LilacAshBrush}"
+                                                   Margin="0 6 0 10"/>
+
+                                        <WrapPanel>
+                                            <Button Content="Принять"
+                                                    Width="110"
+                                                    Height="38"
+                                                    Margin="0 0 10 0"
+                                                    Tag="{Binding Id}"
+                                                    Click="AcceptRequestButton_Click"/>
+
+                                            <Button Content="Отклонить"
+                                                    Width="115"
+                                                    Height="38"
+                                                    Tag="{Binding Id}"
+                                                    Click="RejectRequestButton_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Рассмотренные -->
+            <TabItem MinWidth="152">
+                <TabItem.Header>
+                    <TextBlock Text="Рассмотренные"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               LineHeight="22"
+                               TextAlignment="Center"/>
+                </TabItem.Header>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="ReviewedItemsControl"
+                                  Margin="15">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource CardBackgroundBrush}"
+                                        CornerRadius="22"
+                                        Padding="18"
+                                        Margin="0 0 0 12">
+
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding Description}"
+                                                   TextWrapping="Wrap"
+                                                   Margin="0 6 0 0"/>
+
+                                        <TextBlock Text="{Binding Status}"
+                                                   Foreground="{StaticResource LilacAshBrush}"
+                                                   FontWeight="Bold"
+                                                   Margin="0 6 0 0"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Замороженные -->
+            <TabItem MinWidth="140">
+                <TabItem.Header>
+                    <TextBlock Text="Замороженные"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               LineHeight="22"
+                               TextAlignment="Center"/>
+                </TabItem.Header>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="15">
+
+                        <TextBlock Text="Замороженные книги"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Margin="0 0 0 10"/>
+
+                        <ItemsControl x:Name="FrozenBooksItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource CardBackgroundBrush}"
+                                            CornerRadius="18"
+                                            Padding="15"
+                                            Margin="0 0 0 10">
+
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}"
+                                                       FontWeight="Bold"
+                                                       FontSize="17"/>
+
+                                            <TextBlock Text="{Binding Reason}"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0 5 0 10"/>
+
+                                            <Button Content="Разморозить книгу"
+                                                    Width="175"
+                                                    Height="38"
+                                                    HorizontalAlignment="Left"
+                                                    Tag="{Binding Id}"
+                                                    Click="UnfreezeBookButton_Click"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="Замороженные пользователи"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Margin="0 20 0 10"/>
+
+                        <ItemsControl x:Name="FrozenUsersItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource CardBackgroundBrush}"
+                                            CornerRadius="18"
+                                            Padding="15"
+                                            Margin="0 0 0 10">
+
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}"
+                                                       FontWeight="Bold"
+                                                       FontSize="17"/>
+
+                                            <TextBlock Text="{Binding Reason}"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0 5 0 10"/>
+
+                                            <Button Content="Разморозить пользователя"
+                                                    Width="215"
+                                                    Height="38"
+                                                    HorizontalAlignment="Left"
+                                                    Tag="{Binding Id}"
+                                                    Click="UnfreezeUserButton_Click"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock Text="Замороженные отзывы"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Margin="0 20 0 10"/>
+
+                        <ItemsControl x:Name="FrozenReviewsItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{StaticResource CardBackgroundBrush}"
+                                            CornerRadius="18"
+                                            Padding="15"
+                                            Margin="0 0 0 10">
+
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}"
+                                                       FontWeight="Bold"
+                                                       FontSize="17"/>
+
+                                            <TextBlock Text="{Binding Reason}"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0 5 0 10"/>
+
+                                            <Button Content="Разморозить отзыв"
+                                                    Width="175"
+                                                    Height="38"
+                                                    HorizontalAlignment="Left"
+                                                    Tag="{Binding Id}"
+                                                    Click="UnfreezeReviewButton_Click"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- Пользователи -->
+            <TabItem MinWidth="126">
+                <TabItem.Header>
+                    <TextBlock Text="Пользователи"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               LineHeight="22"
+                               TextAlignment="Center"/>
+                </TabItem.Header>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="UsersItemsControl"
+                                  Margin="15">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{StaticResource CardBackgroundBrush}"
+                                        CornerRadius="22"
+                                        Padding="18"
+                                        Margin="0 0 0 12">
+
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}"
+                                                   FontSize="18"
+                                                   FontWeight="Bold"/>
+
+                                        <TextBlock Text="{Binding Email}"
+                                                   Margin="0 4 0 0"/>
+
+                                        <TextBlock Text="{Binding RoleText}"
+                                                   Foreground="{StaticResource LilacAshBrush}"
+                                                   Margin="0 4 0 10"/>
+
+                                        <WrapPanel Margin="0 0 0 10">
+                                            <Button Content="Пользователь"
+                                                    Width="130"
+                                                    Height="38"
+                                                    Margin="0 0 10 0"
+                                                    Tag="{Binding Id}"
+                                                    Click="MakeUserButton_Click"/>
+
+                                            <Button Content="Автор"
+                                                    Width="95"
+                                                    Height="38"
+                                                    Margin="0 0 10 0"
+                                                    Tag="{Binding Id}"
+                                                    Click="MakeAuthorButton_Click"/>
+
+                                            <Button Content="Админ"
+                                                    Width="95"
+                                                    Height="38"
+                                                    Margin="0 0 10 0"
+                                                    Tag="{Binding Id}"
+                                                    Click="MakeAdminButton_Click"/>
+
+                                            <Button Content="Заморозить"
+                                                    Width="120"
+                                                    Height="38"
+                                                    Tag="{Binding Id}"
+                                                    Click="FreezeUserButton_Click"/>
+                                        </WrapPanel>
+
+                                        <WrapPanel>
+                                            <TextBox x:Name="NewPasswordTextBox"
+                                                     Width="190"
+                                                     Height="42"
+                                                     Margin="0 0 10 0"/>
+
+                                            <Button Content="Сменить пароль"
+                                                    Width="155"
+                                                    Height="42"
+                                                    Tag="{Binding Id}"
+                                                    Click="ChangePasswordButton_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+    </Grid>
+</Page>
