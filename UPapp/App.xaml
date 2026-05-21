@@ -5,7 +5,6 @@
 
     <Application.Resources>
 
-        <!-- Цвета приложения -->
         <Color x:Key="InkBlackColor">#051014</Color>
         <Color x:Key="GraphiteColor">#2E2F2F</Color>
         <Color x:Key="LilacAshColor">#A599B5</Color>
@@ -24,7 +23,6 @@
         <SolidColorBrush x:Key="TextBrush" Color="#051014"/>
         <SolidColorBrush x:Key="MutedTextBrush" Color="#6E7474"/>
 
-        <!-- Общий шрифт -->
         <Style TargetType="{x:Type Window}">
             <Setter Property="FontFamily" Value="Segoe UI"/>
             <Setter Property="Background" Value="{StaticResource PageBackgroundBrush}"/>
@@ -40,7 +38,6 @@
             <Setter Property="FontSize" Value="14"/>
         </Style>
 
-        <!-- Кнопки -->
         <Style TargetType="{x:Type Button}">
             <Setter Property="Background" Value="{StaticResource LilacAshBrush}"/>
             <Setter Property="Foreground" Value="White"/>
@@ -93,7 +90,6 @@
             </Setter>
         </Style>
 
-        <!-- TextBox -->
         <Style TargetType="{x:Type TextBox}">
             <Setter Property="Background" Value="#F8FAFA"/>
             <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
@@ -120,7 +116,6 @@
             </Setter>
         </Style>
 
-        <!-- PasswordBox -->
         <Style TargetType="{x:Type PasswordBox}">
             <Setter Property="Background" Value="#F8FAFA"/>
             <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
@@ -147,7 +142,6 @@
             </Setter>
         </Style>
 
-        <!-- ComboBox -->
         <Style TargetType="{x:Type ComboBox}">
             <Setter Property="Background" Value="#F8FAFA"/>
             <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
@@ -239,7 +233,6 @@
             </Setter>
         </Style>
 
-        <!-- Элементы внутри ComboBox -->
         <Style TargetType="{x:Type ComboBoxItem}">
             <Setter Property="Padding" Value="10 8"/>
             <Setter Property="FontSize" Value="14"/>
@@ -274,7 +267,6 @@
             </Setter>
         </Style>
 
-        <!-- Элементы внутри TabControl и TabItem -->
         <Style TargetType="{x:Type TabControl}">
             <Setter Property="Background" Value="Transparent"/>
             <Setter Property="BorderThickness" Value="0"/>

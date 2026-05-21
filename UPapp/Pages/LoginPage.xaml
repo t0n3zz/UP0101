@@ -31,7 +31,6 @@
                             Padding="0"
                             Margin="0">
 
-                    <!-- Вход -->
                     <TabItem>
                         <TabItem.Header>
                             <TextBlock Text="Вход"
@@ -70,7 +69,6 @@
                         </StackPanel>
                     </TabItem>
 
-                    <!-- Регистрация -->
                     <TabItem MinWidth="128">
                         <TabItem.Header>
                             <TextBlock Text="Регистрация"

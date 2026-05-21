@@ -17,7 +17,6 @@
                    FontWeight="Bold"
                    Margin="0 0 0 20"/>
 
-        <!-- Поиск, сортировка, фильтр -->
         <Border Grid.Row="1"
                 Background="White"
                 CornerRadius="15"
@@ -56,7 +55,6 @@
             </WrapPanel>
         </Border>
 
-        <!-- Сетка книг -->
         <ScrollViewer Grid.Row="2"
                       VerticalScrollBarVisibility="Auto">
 

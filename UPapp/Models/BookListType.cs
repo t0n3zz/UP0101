@@ -8,9 +8,9 @@ namespace UPapp.Models
 {
     public enum BookListType
     {
-        Abandoned,  // заброшено
-        Planned,    // в планах
-        Reading,    // читаю
-        Completed   // прочитано
+        Abandoned,  
+        Planned,   
+        Reading,    
+        Completed  
     }
 }

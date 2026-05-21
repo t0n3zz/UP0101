@@ -10,7 +10,6 @@ namespace UPapp.Services
 {
     public static class DataStorageService
     {
-        // Если не работает — попробуй .\SQLEXPRESS или (localdb)\MSSQLLocalDB
         public static string ConnectionString { get; set; } =
             "Server=localhost;Database=ChitaiPishiNeSpishi;Integrated Security=true;TrustServerCertificate=true;";
 
@@ -21,7 +20,6 @@ namespace UPapp.Services
             return conn;
         }
 
-        // Перебирает стандартные варианты имени сервера, возвращает true если нашёл
         public static bool TryAutoDetectConnection()
         {
             string[] candidates =
@@ -39,7 +37,6 @@ namespace UPapp.Services
             return false;
         }
 
-        // ── Маппинг ролей ────────────────────────────────────────────────────
         private static readonly Dictionary<int, UserRole> _roleById = new();
         private static readonly Dictionary<UserRole, int> _idByRole = new();
 
@@ -62,8 +59,6 @@ namespace UPapp.Services
             }
         }
 
-        // ── Инициализация схемы ──────────────────────────────────────────────
-        // Добавляет недостающие столбцы и тестовые роли, которых нет в оригинальном скрипте
         private static void EnsureSchema(SqlConnection conn)
         {
             string sql = @"
@@ -99,7 +94,6 @@ namespace UPapp.Services
             cmd.ExecuteNonQuery();
         }
 
-        // ── LOAD ─────────────────────────────────────────────────────────────
         public static void Load()
         {
             try
@@ -115,7 +109,6 @@ namespace UPapp.Services
                 LoadComplaints(conn);
                 LoadRequests(conn);
 
-                // Если БД пустая — засеиваем тестовыми данными
                 if (TestData.Users.Count == 0)
                     SeedAndSave(conn);
             }
@@ -323,7 +316,6 @@ namespace UPapp.Services
             TestData.UserRequests = list;
         }
 
-        // ── Начальные данные (если БД пустая) ────────────────────────────────
         private static void SeedAndSave(SqlConnection conn)
         {
             TestData.Users = new List<User>
@@ -334,7 +326,7 @@ namespace UPapp.Services
                 new() { Id=0, Name="Замороженный пользователь", Login="frozen", Email="frozen@mail.ru", Password="123",
                         Role=UserRole.User, IsFrozen=true, FrozenReason="Нарушение правил сообщества" }
             };
-            SaveUsers(conn);  // заполнит реальные Id из IDENTITY
+            SaveUsers(conn);
 
             int authorId = TestData.Users.FirstOrDefault(u => u.Login == "author")?.Id ?? 2;
 
@@ -375,7 +367,6 @@ namespace UPapp.Services
             TestData.UserRequests = new List<UserRequest>();
         }
 
-        // ── SAVE ─────────────────────────────────────────────────────────────
         public static void Save()
         {
             try
@@ -473,7 +464,6 @@ namespace UPapp.Services
                     b.Id = Convert.ToInt32(ins.ExecuteScalar());
                 }
 
-                // Жанры: удаляем и вставляем заново
                 using (var del = new SqlCommand("DELETE FROM BookGenres WHERE BookId=@id", conn))
                 {
                     del.Parameters.AddWithValue("@id", b.Id);
@@ -643,7 +633,6 @@ namespace UPapp.Services
             }
         }
 
-        // ── Конверторы ───────────────────────────────────────────────────────
         private static BookListType SectionToType(string s) => s switch
         {
             "Прочитано" => BookListType.Completed,
@@ -680,7 +669,6 @@ namespace UPapp.Services
             {
                 using var conn = Open();
 
-                // Убеждаемся, что маппинг ролей загружен
                 LoadRoleMaps(conn);
 
                 using var cmd = new SqlCommand(@"
@@ -695,7 +683,6 @@ namespace UPapp.Services
                 {
                     int roleId = r.GetInt32(5);
 
-                    // Маппинг ролей по ID
                     UserRole role;
                     if (roleId == 3)
                         role = UserRole.Admin;
@@ -761,7 +748,6 @@ namespace UPapp.Services
             {
                 using var conn = Open();
 
-                // Получаем RoleId для обычного пользователя
                 int roleId = 1;
                 using var roleCmd = new SqlCommand("SELECT RoleId FROM Roles WHERE RoleName = 'Пользователь'", conn);
                 var result = roleCmd.ExecuteScalar();
@@ -780,7 +766,6 @@ namespace UPapp.Services
 
                 user.Id = Convert.ToInt32(cmd.ExecuteScalar());
 
-                // Обновляем TestData
                 TestData.Users.Add(user);
             }
             catch (Exception ex)

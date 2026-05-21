@@ -18,7 +18,6 @@ namespace UPapp.Pages
             string login = LoginTextBox.Text.Trim();
             string password = PasswordBox.Password.Trim();
 
-            // ✅ ИСПРАВЛЕНО: используем DataStorageService
             var user = DataStorageService.Login(login, password);
 
             if (user == null)
@@ -72,7 +71,6 @@ namespace UPapp.Pages
                 return;
             }
 
-            // ✅ ИСПРАВЛЕНО: проверка через DataStorageService
             if (DataStorageService.LoginExists(login))
             {
                 RegisterErrorTextBlock.Text = "Пользователь с таким логином уже существует.";
@@ -96,7 +94,6 @@ namespace UPapp.Pages
                 FrozenReason = null
             };
 
-            // ✅ ИСПРАВЛЕНО: регистрация через DataStorageService
             DataStorageService.RegisterUser(newUser);
 
             RegisterErrorTextBlock.Foreground = System.Windows.Media.Brushes.Green;

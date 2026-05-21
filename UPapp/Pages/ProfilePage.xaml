@@ -18,7 +18,6 @@
                        FontWeight="Bold"
                        Margin="0 0 0 20"/>
 
-            <!-- Информация о пользователе -->
             <Border Grid.Row="1"
                     Background="{StaticResource CardBackgroundBrush}"
                     CornerRadius="22"
@@ -95,7 +94,6 @@
                 </StackPanel>
             </Border>
 
-            <!-- Отзывы пользователя -->
             <Border Grid.Row="2"
                     Background="{StaticResource CardBackgroundBrush}"
                     CornerRadius="22"

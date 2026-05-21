@@ -21,7 +21,6 @@
                     BorderThickness="0"
                     Background="Transparent">
 
-            <!-- Жалобы -->
             <TabItem MinWidth="96">
                 <TabItem.Header>
                     <TextBlock Text="Жалобы"
@@ -76,7 +75,6 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- Заявки -->
             <TabItem MinWidth="96">
                 <TabItem.Header>
                     <TextBlock Text="Заявки"
@@ -131,7 +129,6 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- Рассмотренные -->
             <TabItem MinWidth="152">
                 <TabItem.Header>
                     <TextBlock Text="Рассмотренные"
@@ -172,7 +169,6 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- Замороженные -->
             <TabItem MinWidth="140">
                 <TabItem.Header>
                     <TextBlock Text="Замороженные"
@@ -291,7 +287,6 @@
                 </ScrollViewer>
             </TabItem>
 
-            <!-- Пользователи -->
             <TabItem MinWidth="126">
                 <TabItem.Header>
                     <TextBlock Text="Пользователи"

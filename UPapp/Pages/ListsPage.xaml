@@ -18,7 +18,6 @@
                    Foreground="{StaticResource InkBlackBrush}"
                    Margin="0 0 0 20"/>
 
-        <!-- Панель поиска / сортировки / фильтров -->
         <Border Grid.Row="1"
                 Background="{StaticResource CardBackgroundBrush}"
                 CornerRadius="24"
@@ -86,7 +85,6 @@
             </Grid>
         </Border>
 
-        <!-- Сетка книг -->
         <ScrollViewer Grid.Row="2"
                       VerticalScrollBarVisibility="Auto">
 

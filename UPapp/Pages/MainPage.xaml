@@ -10,7 +10,6 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Боковое меню -->
         <Border Grid.Column="0"
                 Background="{StaticResource InkBlackBrush}"
                 CornerRadius="0 24 24 0"

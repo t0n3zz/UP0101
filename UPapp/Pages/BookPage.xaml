@@ -13,7 +13,6 @@
                 <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <!-- Верхняя часть с информацией о книге -->
             <Border Grid.Row="0"
                     Background="{StaticResource CardBackgroundBrush}"
                     CornerRadius="22"
@@ -87,7 +86,6 @@
                 </Grid>
             </Border>
 
-            <!-- Текст книги -->
             <Border Grid.Row="1"
                     Background="{StaticResource CardBackgroundBrush}"
                     CornerRadius="22"
@@ -107,7 +105,6 @@
                 </StackPanel>
             </Border>
 
-            <!-- Добавление отзыва -->
             <Border Grid.Row="2"
                     Background="{StaticResource SoftLilacBrush}"
                     CornerRadius="18"
@@ -148,7 +145,6 @@
                 </StackPanel>
             </Border>
 
-            <!-- Отзывы -->
             <Border Grid.Row="3"
                     Background="{StaticResource CardBackgroundBrush}"
                     CornerRadius="22"
